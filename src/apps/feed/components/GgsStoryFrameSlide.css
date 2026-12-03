@@ -34,3 +34,5 @@
 .ggsf-caption--art::before,.ggsf-caption--art::after{content:none}
 .ggsf-caption--art h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ggsf-title-art{position:absolute;left:50%;top:-5.6cqw;width:56cqw;height:auto;transform:translateX(-50%);display:block}
+/* Slide 17: the Nail Art lettering has tall ascenders, so it sits a little smaller and lower. */
+.ggsf-title-art--nail{top:-3.6cqw;width:52cqw}

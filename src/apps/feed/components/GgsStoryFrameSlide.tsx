@@ -10,6 +10,7 @@ import nailArtArchPhoto from '@/assets/ggs-story-15-nail-art-pink-pita.jpg.asset
 import massageHairPhoto from '@/assets/ggs-story-16-massage-asli.jpg.asset.json';
 import braidBackground from '@/assets/ggs-story-16-latar-kepang-tajam.webp.asset.json';
 import massageTitleArt from '@/assets/ggs-story-16-judul-massage-bunga.webp.asset.json';
+import nailArtTitleArt from '@/assets/ggs-story-17-judul-nail-art-bunga.webp.asset.json';
 import { GGS_STORY_MASSAGE_PROMO } from './ggs-story-massage-promo';
 import { GGS_STORY_NAIL_ART_PROMO } from './ggs-story-nail-art-promo';
 import './GgsStoryFrameSlide.css';
@@ -28,6 +29,8 @@ const OFFERS = {
     frame: 'box',
     titleOnly: false,
     showContact: true,
+    titleArt: '',
+    titleArtClass: '',
   },
   nailArt: {
     label: 'GGS Story promo Nail Art GGS Beauty',
@@ -42,6 +45,8 @@ const OFFERS = {
     frame: 'box',
     titleOnly: false,
     showContact: true,
+    titleArt: '',
+    titleArtClass: '',
   },
   massage: {
     label: 'GGS Story promo Massage GGS Beauty',
@@ -56,6 +61,8 @@ const OFFERS = {
     frame: 'box',
     titleOnly: false,
     showContact: true,
+    titleArt: '',
+    titleArtClass: '',
   },
   nailArtArch: {
     label: 'GGS Story Nail Art GGS Beauty',
@@ -70,6 +77,8 @@ const OFFERS = {
     frame: 'arch',
     titleOnly: true,
     showContact: false,
+    titleArt: '',
+    titleArtClass: '',
   },
   massageHair: {
     label: 'GGS Story Massage GGS Beauty',
@@ -84,6 +93,24 @@ const OFFERS = {
     frame: 'hair',
     titleOnly: true,
     showContact: false,
+    titleArt: massageTitleArt.url,
+    titleArtClass: '',
+  },
+  nailArtHair: {
+    label: 'GGS Story Nail Art GGS Beauty (bingkai kepang)',
+    photo: nailArtArchPhoto.url,
+    photoAlt: 'Foto tangan pelanggan dengan nail art pink berpita perak (kulit dicerahkan)',
+    photoPosition: '50% 52%',
+    service: GGS_STORY_NAIL_ART_PROMO.service,
+    priceLabel: '',
+    price: 0,
+    unit: '',
+    note: '',
+    frame: 'hair',
+    titleOnly: true,
+    showContact: false,
+    titleArt: nailArtTitleArt.url,
+    titleArtClass: ' ggsf-title-art--nail',
   },
 } as const;
 
@@ -97,8 +124,8 @@ export function GgsStoryFrameSlide({ exportRef, plain = false, offer = 'creambat
       {data.frame === 'hair' ? null : <div className="ggsf-window" aria-hidden="true" />}
       {data.note ? <p className="ggsf-note">{data.note}</p> : null}
       {data.titleOnly ? (
-        data.frame === 'hair' ? (
-          <div className="ggsf-caption ggsf-caption--title ggsf-caption--art"><img className="ggsf-title-art" src={massageTitleArt.url} alt="" /><h3>{data.service}</h3></div>
+        data.titleArt ? (
+          <div className="ggsf-caption ggsf-caption--title ggsf-caption--art"><img className={`ggsf-title-art${data.titleArtClass}`} src={data.titleArt} alt="" /><h3>{data.service}</h3></div>
         ) : (
           <div className="ggsf-caption ggsf-caption--title"><h3>{data.service}</h3></div>
         )
