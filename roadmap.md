@@ -8,3 +8,4 @@
 - [x] Slide 16: turunkan bingkai supaya bingkai + papan tulisan pas di potongan tengah 3:4
 - [x] Slide 16: naikkan kualitas file unduhan (pecah)
 - [x] Slide 16: tulisan Massage pakai gaya huruf + dekorasi bunga seperti contoh IMG_5157
+- [ ] GGS Story slide 17: sama seperti slide 16, foto baru, tulisan Nail Art
