@@ -7,3 +7,4 @@
 - [x] Slide 16: pakai foto asli, tidak diputihkan, hanya kualitas dinaikkan
 - [x] Slide 16: turunkan bingkai supaya bingkai + papan tulisan pas di potongan tengah 3:4
 - [ ] Slide 16: naikkan kualitas file unduhan (pecah)
+- [ ] Slide 16: tulisan Massage pakai gaya huruf + dekorasi bunga seperti contoh IMG_5157
