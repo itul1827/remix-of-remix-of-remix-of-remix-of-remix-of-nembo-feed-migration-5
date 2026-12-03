@@ -16,3 +16,11 @@
 
 .ggsf-caption strong span{font-size:3cqw;font-weight:500;margin-left:.4cqw}
 .ggsf-note{position:absolute;top:113.5cqw;left:50%;transform:translateX(-50%);margin:0;padding:1.3cqw 4.2cqw;border:.45cqw solid var(--ggsp-white);border-radius:99cqw;background:var(--ggsp-pink);color:var(--ggsp-white);font-size:3.6cqw;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 .6cqw 0 var(--ggpn-primary)}
+
+/* Slide 15: arched frame with a title-only plaque. */
+.ggsf-root--arch .ggsf-bg{clip-path:none}
+.ggsf-root--arch .ggsf-window{border-radius:42.5cqw 42.5cqw 2cqw 2cqw}
+.ggsf-root--arch .ggsf-hole{z-index:0;border-radius:41cqw 41cqw .5cqw .5cqw}
+.ggsf-caption--title{left:16cqw;right:16cqw;justify-content:center;gap:3cqw;padding:1.5cqw 6cqw}
+.ggsf-caption--title::before,.ggsf-caption--title::after{content:'';flex:1;height:.35cqw;border-radius:1cqw;background:var(--ggpn-gold)}
+.ggsf-caption--title h3{font-size:8cqw;font-style:italic;white-space:nowrap}

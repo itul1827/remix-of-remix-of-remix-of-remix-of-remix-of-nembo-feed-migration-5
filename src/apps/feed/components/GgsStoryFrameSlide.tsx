@@ -6,6 +6,7 @@ import creambathPhoto from '@/assets/ggs-story-13-creambath-team-original.png.as
 import nailArtPhoto from '@/assets/ggs-story-14-nail-art-oranye-hitam.png.asset.json';
 import { GGS_STORY_CREAMBATH, formatCreambathPrice } from './ggs-story-creambath';
 import massagePhoto from '@/assets/ggs-story-14-massage-punggung-bagus.jpg.asset.json';
+import nailArtArchPhoto from '@/assets/ggs-story-15-nail-art-pink-pita.jpg.asset.json';
 import { GGS_STORY_MASSAGE_PROMO } from './ggs-story-massage-promo';
 import { GGS_STORY_NAIL_ART_PROMO } from './ggs-story-nail-art-promo';
 import './GgsStoryFrameSlide.css';
@@ -21,6 +22,9 @@ const OFFERS = {
     price: GGS_STORY_CREAMBATH.startingPrice,
     unit: '',
     note: '',
+    frame: 'box',
+    titleOnly: false,
+    showContact: true,
   },
   nailArt: {
     label: 'GGS Story promo Nail Art GGS Beauty',
@@ -32,6 +36,9 @@ const OFFERS = {
     price: GGS_STORY_NAIL_ART_PROMO.startingPrice,
     unit: '',
     note: '',
+    frame: 'box',
+    titleOnly: false,
+    showContact: true,
   },
   massage: {
     label: 'GGS Story promo Massage GGS Beauty',
@@ -43,26 +50,49 @@ const OFFERS = {
     price: GGS_STORY_MASSAGE_PROMO.hourlyPrice,
     unit: GGS_STORY_MASSAGE_PROMO.unit,
     note: GGS_STORY_MASSAGE_PROMO.audienceNote,
+    frame: 'box',
+    titleOnly: false,
+    showContact: true,
+  },
+  nailArtArch: {
+    label: 'GGS Story Nail Art GGS Beauty',
+    photo: nailArtArchPhoto.url,
+    photoAlt: 'Foto tangan pelanggan dengan nail art pink berpita perak (kulit dicerahkan)',
+    photoPosition: '50% 64%',
+    service: GGS_STORY_NAIL_ART_PROMO.service,
+    priceLabel: '',
+    price: 0,
+    unit: '',
+    note: '',
+    frame: 'arch',
+    titleOnly: true,
+    showContact: false,
   },
 } as const;
 
 export function GgsStoryFrameSlide({ exportRef, plain = false, offer = 'creambath' }: { exportRef?: Ref<HTMLElement>; plain?: boolean; offer?: keyof typeof OFFERS }) {
   const data = OFFERS[offer];
   return (
-    <section ref={exportRef} className={`ggsf-root${plain ? ' ggsf-root--plain' : ''}`} aria-label={data.label}>
+    <section ref={exportRef} className={`ggsf-root${plain ? ' ggsf-root--plain' : ''}${data.frame === 'arch' ? ' ggsf-root--arch' : ''}`} aria-label={data.label}>
       <img className="ggsf-bg" src={background.url} alt="" />
       <img className="ggsf-logo" src={logo} alt="GGS Beauty" />
       <div className="ggsf-hole"><img src={data.photo} alt={data.photoAlt} style={{ objectPosition: data.photoPosition }} /></div>
       <div className="ggsf-window" aria-hidden="true" />
       {data.note ? <p className="ggsf-note">{data.note}</p> : null}
-      <div className="ggsf-caption">
-        <div><small>Promo</small><h3>{data.service}</h3></div>
-        <p><small>{data.priceLabel}</small><strong>{formatCreambathPrice(data.price)}{data.unit ? <span>{data.unit}</span> : null}</strong></p>
-      </div>
+      {data.titleOnly ? (
+        <div className="ggsf-caption ggsf-caption--title"><h3>{data.service}</h3></div>
+      ) : (
+        <div className="ggsf-caption">
+          <div><small>Promo</small><h3>{data.service}</h3></div>
+          <p><small>{data.priceLabel}</small><strong>{formatCreambathPrice(data.price)}{data.unit ? <span>{data.unit}</span> : null}</strong></p>
+        </div>
+      )}
+      {data.showContact ? (
       <p className="ggsf-contact">
         <span><Instagram aria-hidden="true" />@ggsbeauty.hair.co</span>
         <span><Phone aria-hidden="true" />0823-4277-7723</span>
       </p>
+      ) : null}
     </section>
   );
 }
