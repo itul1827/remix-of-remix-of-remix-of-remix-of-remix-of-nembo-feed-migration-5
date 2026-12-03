@@ -24,3 +24,11 @@
 .ggsf-caption--title{left:16cqw;right:16cqw;justify-content:center;gap:3cqw;padding:1.5cqw 6cqw}
 .ggsf-caption--title::before,.ggsf-caption--title::after{content:'';flex:1;height:.35cqw;border-radius:1cqw;background:var(--ggpn-gold)}
 .ggsf-caption--title h3{font-size:8cqw;font-style:italic;white-space:nowrap}
+
+/* Slide 16: frame made of hair locks (artwork 4:5); the photo is masked to the artwork's opening. */
+.ggsf-root--hair .ggsf-bg{clip-path:none}
+.ggsf-root--hair .ggsf-hole,.ggsf-hairframe{position:absolute;top:16cqw;left:2cqw;width:96cqw;height:120cqw}
+.ggsf-root--hair .ggsf-hole{z-index:0;background:none;border-radius:0;mask-size:100% 100%;mask-repeat:no-repeat}
+.ggsf-root--hair .ggsf-hole img{position:absolute;left:17.4%;top:14.2%;width:65.4%;height:77%}
+.ggsf-hairframe{display:block;filter:drop-shadow(0 1cqw 1.6cqw color-mix(in srgb,var(--ggpn-ink) 35%,transparent))}
+.ggsf-root--hair .ggsf-caption{top:138.5cqw}

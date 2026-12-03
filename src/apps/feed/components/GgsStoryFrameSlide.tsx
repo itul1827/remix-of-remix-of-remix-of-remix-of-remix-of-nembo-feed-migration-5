@@ -7,6 +7,9 @@ import nailArtPhoto from '@/assets/ggs-story-14-nail-art-oranye-hitam.png.asset.
 import { GGS_STORY_CREAMBATH, formatCreambathPrice } from './ggs-story-creambath';
 import massagePhoto from '@/assets/ggs-story-14-massage-punggung-bagus.jpg.asset.json';
 import nailArtArchPhoto from '@/assets/ggs-story-15-nail-art-pink-pita.jpg.asset.json';
+import massageHairPhoto from '@/assets/ggs-story-16-massage-kulit-cerah.jpg.asset.json';
+import hairFrame from '@/assets/ggs-story-bingkai-rambut.webp.asset.json';
+import hairFrameMask from '@/assets/ggs-story-bingkai-rambut-mask.png.asset.json';
 import { GGS_STORY_MASSAGE_PROMO } from './ggs-story-massage-promo';
 import { GGS_STORY_NAIL_ART_PROMO } from './ggs-story-nail-art-promo';
 import './GgsStoryFrameSlide.css';
@@ -68,16 +71,30 @@ const OFFERS = {
     titleOnly: true,
     showContact: false,
   },
+  massageHair: {
+    label: 'GGS Story Massage GGS Beauty',
+    photo: massageHairPhoto.url,
+    photoAlt: 'Foto pijat punggung dan bahu di GGS Beauty (kulit dicerahkan)',
+    photoPosition: '50% 80%',
+    service: GGS_STORY_MASSAGE_PROMO.service,
+    priceLabel: '',
+    price: 0,
+    unit: '',
+    note: '',
+    frame: 'hair',
+    titleOnly: true,
+    showContact: false,
+  },
 } as const;
 
 export function GgsStoryFrameSlide({ exportRef, plain = false, offer = 'creambath' }: { exportRef?: Ref<HTMLElement>; plain?: boolean; offer?: keyof typeof OFFERS }) {
   const data = OFFERS[offer];
   return (
-    <section ref={exportRef} className={`ggsf-root${plain ? ' ggsf-root--plain' : ''}${data.frame === 'arch' ? ' ggsf-root--arch' : ''}`} aria-label={data.label}>
+    <section ref={exportRef} className={`ggsf-root${plain ? ' ggsf-root--plain' : ''}${data.frame === 'arch' ? ' ggsf-root--arch' : data.frame === 'hair' ? ' ggsf-root--hair' : ''}`} aria-label={data.label}>
       <img className="ggsf-bg" src={background.url} alt="" />
       <img className="ggsf-logo" src={logo} alt="GGS Beauty" />
-      <div className="ggsf-hole"><img src={data.photo} alt={data.photoAlt} style={{ objectPosition: data.photoPosition }} /></div>
-      <div className="ggsf-window" aria-hidden="true" />
+      <div className="ggsf-hole" style={data.frame === 'hair' ? { maskImage: `url(${hairFrameMask.url})` } : undefined}><img src={data.photo} alt={data.photoAlt} style={{ objectPosition: data.photoPosition }} /></div>
+      {data.frame === 'hair' ? <img className="ggsf-hairframe" src={hairFrame.url} alt="" /> : <div className="ggsf-window" aria-hidden="true" />}
       {data.note ? <p className="ggsf-note">{data.note}</p> : null}
       {data.titleOnly ? (
         <div className="ggsf-caption ggsf-caption--title"><h3>{data.service}</h3></div>
