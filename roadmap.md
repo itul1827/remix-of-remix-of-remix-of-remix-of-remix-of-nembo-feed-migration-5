@@ -4,3 +4,5 @@
 - [x] Coba bingkai tengah berbentuk helaian rambut di slide 16 (slide 15 tetap bingkai lengkung)
 - [x] Slide 16: bingkai rambut disatukan warnanya dan menyambung dengan latar
 - [x] Slide 16: bingkai rambut dibuat kepang yang ramping supaya tidak terlalu tebal
+- [x] Slide 16: pakai foto asli, tidak diputihkan, hanya kualitas dinaikkan
+- [x] Slide 16: turunkan bingkai supaya bingkai + papan tulisan pas di potongan tengah 3:4

@@ -25,7 +25,9 @@
 .ggsf-caption--title::before,.ggsf-caption--title::after{content:'';flex:1;height:.35cqw;border-radius:1cqw;background:var(--ggpn-gold)}
 .ggsf-caption--title h3{font-size:8cqw;font-style:italic;white-space:nowrap}
 
-/* Slide 16: the background artwork carries a slim hair-braid arch with a transparent opening; the photo sits behind it. */
-.ggsf-root--hair .ggsf-bg{clip-path:none}
-.ggsf-root--hair .ggsf-hole{top:25cqw;left:15cqw;width:70.4cqw;height:96.6cqw;z-index:-2;border-radius:0}
-.ggsf-root--hair .ggsf-caption{top:114.5cqw}
+/* Slide 16: the background artwork carries a slim hair-braid arch with a transparent opening; the photo sits behind it.
+   Everything is the artwork layout enlarged 1.17x from the top edge, so braid + title plaque sit inside the central 3:4 crop (22.2cqw-155.6cqw). */
+.ggsf-root--hair .ggsf-bg{clip-path:none;transform:scale(1.17);transform-origin:50% 0}
+.ggsf-root--hair .ggsf-hole{top:29.25cqw;left:9.05cqw;width:81.9cqw;height:113cqw;z-index:-2;border-radius:0}
+.ggsf-root--hair .ggsf-caption{top:134cqw;left:10.2cqw;right:10.2cqw;height:17.5cqw}
+.ggsf-root--hair .ggsf-caption h3{font-size:9.4cqw}

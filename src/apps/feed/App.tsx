@@ -171,7 +171,7 @@ import ggsFeed70HighlightPng from '@/assets/ggs-feed-70-highlight-my-ggs-kuncir.
 import ggsStoryFrameIdentitas from '@/assets/ggs-story-13-tanpa-ikon.png.asset.json';
 import ggsStoryPromoMassage from '@/assets/ggs-story-14-massage-punggung.png.asset.json';
 import ggsStoryNailArtLengkung from '@/assets/ggs-story-15-nail-art-lengkung.png.asset.json';
-import ggsStoryMassageRambut from '@/assets/ggs-story-16-massage-kepang-rambut.png.asset.json';
+import ggsStoryMassageRambut from '@/assets/ggs-story-16-massage-kepang-3x4.png.asset.json';
 import ggsStoryReelsCover from '@/assets/ggs-story-12-creambath-reels-cover.png.asset.json';
 import ggsStoryUltahArka from '@/assets/ggs-story-10-ultah-ade-arka-hd.mp4.asset.json';
 import ggsStoryPromosPng from '@/assets/ggs-story-09-daftar-promo.png.asset.json';

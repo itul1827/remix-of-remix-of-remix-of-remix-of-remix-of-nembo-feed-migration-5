@@ -7,7 +7,7 @@ import nailArtPhoto from '@/assets/ggs-story-14-nail-art-oranye-hitam.png.asset.
 import { GGS_STORY_CREAMBATH, formatCreambathPrice } from './ggs-story-creambath';
 import massagePhoto from '@/assets/ggs-story-14-massage-punggung-bagus.jpg.asset.json';
 import nailArtArchPhoto from '@/assets/ggs-story-15-nail-art-pink-pita.jpg.asset.json';
-import massageHairPhoto from '@/assets/ggs-story-16-massage-kulit-cerah.jpg.asset.json';
+import massageHairPhoto from '@/assets/ggs-story-16-massage-asli.jpg.asset.json';
 import braidBackground from '@/assets/ggs-story-16-latar-kepang-rambut.webp.asset.json';
 import { GGS_STORY_MASSAGE_PROMO } from './ggs-story-massage-promo';
 import { GGS_STORY_NAIL_ART_PROMO } from './ggs-story-nail-art-promo';
@@ -73,7 +73,7 @@ const OFFERS = {
   massageHair: {
     label: 'GGS Story Massage GGS Beauty',
     photo: massageHairPhoto.url,
-    photoAlt: 'Foto pijat punggung dan bahu di GGS Beauty (kulit dicerahkan)',
+    photoAlt: 'Foto pijat punggung dan bahu di GGS Beauty',
     photoPosition: '50% 80%',
     service: GGS_STORY_MASSAGE_PROMO.service,
     priceLabel: '',
