@@ -1,0 +1,68 @@
+import type { Ref } from 'react';
+import { Instagram, Phone } from 'lucide-react';
+import logo from '@/assets/ggs-beauty-logo-card.png';
+import background from '@/assets/ggs-story-13-salon-pink-hairdryer-up.png.asset.json';
+import creambathPhoto from '@/assets/ggs-story-13-creambath-team-original.png.asset.json';
+import nailArtPhoto from '@/assets/ggs-story-14-nail-art-oranye-hitam.png.asset.json';
+import { GGS_STORY_CREAMBATH, formatCreambathPrice } from './ggs-story-creambath';
+import massagePhoto from '@/assets/ggs-story-14-massage-punggung-bagus.jpg.asset.json';
+import { GGS_STORY_MASSAGE_PROMO } from './ggs-story-massage-promo';
+import { GGS_STORY_NAIL_ART_PROMO } from './ggs-story-nail-art-promo';
+import './GgsStoryFrameSlide.css';
+
+const OFFERS = {
+  creambath: {
+    label: 'GGS Story frame identitas GGS Beauty',
+    photo: creambathPhoto.url,
+    photoAlt: 'Foto asli tim GGS Beauty di salon',
+    photoPosition: 'center',
+    service: GGS_STORY_CREAMBATH.service,
+    priceLabel: 'Mulai',
+    price: GGS_STORY_CREAMBATH.startingPrice,
+    unit: '',
+    note: '',
+  },
+  nailArt: {
+    label: 'GGS Story promo Nail Art GGS Beauty',
+    photo: nailArtPhoto.url,
+    photoAlt: 'Foto asli pelanggan memamerkan nail art oranye dan hitam',
+    photoPosition: '50% 32%',
+    service: GGS_STORY_NAIL_ART_PROMO.service,
+    priceLabel: 'Mulai',
+    price: GGS_STORY_NAIL_ART_PROMO.startingPrice,
+    unit: '',
+    note: '',
+  },
+  massage: {
+    label: 'GGS Story promo Massage GGS Beauty',
+    photo: massagePhoto.url,
+    photoAlt: 'Foto pijat punggung dan bahu di GGS Beauty (kualitas diperbagus)',
+    photoPosition: '50% 75%',
+    service: GGS_STORY_MASSAGE_PROMO.service,
+    priceLabel: 'Hanya',
+    price: GGS_STORY_MASSAGE_PROMO.hourlyPrice,
+    unit: GGS_STORY_MASSAGE_PROMO.unit,
+    note: GGS_STORY_MASSAGE_PROMO.audienceNote,
+  },
+} as const;
+
+export function GgsStoryFrameSlide({ exportRef, plain = false, offer = 'creambath' }: { exportRef?: Ref<HTMLElement>; plain?: boolean; offer?: keyof typeof OFFERS }) {
+  const data = OFFERS[offer];
+  return (
+    <section ref={exportRef} className={`ggsf-root${plain ? ' ggsf-root--plain' : ''}`} aria-label={data.label}>
+      <img className="ggsf-bg" src={background.url} alt="" />
+      <img className="ggsf-logo" src={logo} alt="GGS Beauty" />
+      <div className="ggsf-hole"><img src={data.photo} alt={data.photoAlt} style={{ objectPosition: data.photoPosition }} /></div>
+      <div className="ggsf-window" aria-hidden="true" />
+      {data.note ? <p className="ggsf-note">{data.note}</p> : null}
+      <div className="ggsf-caption">
+        <div><small>Promo</small><h3>{data.service}</h3></div>
+        <p><small>{data.priceLabel}</small><strong>{formatCreambathPrice(data.price)}{data.unit ? <span>{data.unit}</span> : null}</strong></p>
+      </div>
+      <p className="ggsf-contact">
+        <span><Instagram aria-hidden="true" />@ggsbeauty.hair.co</span>
+        <span><Phone aria-hidden="true" />0823-4277-7723</span>
+      </p>
+    </section>
+  );
+}
