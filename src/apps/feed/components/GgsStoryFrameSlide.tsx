@@ -8,7 +8,8 @@ import { GGS_STORY_CREAMBATH, formatCreambathPrice } from './ggs-story-creambath
 import massagePhoto from '@/assets/ggs-story-14-massage-punggung-bagus.jpg.asset.json';
 import nailArtArchPhoto from '@/assets/ggs-story-15-nail-art-pink-pita.jpg.asset.json';
 import massageHairPhoto from '@/assets/ggs-story-16-massage-asli.jpg.asset.json';
-import braidBackground from '@/assets/ggs-story-16-latar-kepang-rambut.webp.asset.json';
+import braidBackground from '@/assets/ggs-story-16-latar-kepang-tajam.webp.asset.json';
+import massageTitleArt from '@/assets/ggs-story-16-judul-massage-bunga.webp.asset.json';
 import { GGS_STORY_MASSAGE_PROMO } from './ggs-story-massage-promo';
 import { GGS_STORY_NAIL_ART_PROMO } from './ggs-story-nail-art-promo';
 import './GgsStoryFrameSlide.css';
@@ -96,7 +97,11 @@ export function GgsStoryFrameSlide({ exportRef, plain = false, offer = 'creambat
       {data.frame === 'hair' ? null : <div className="ggsf-window" aria-hidden="true" />}
       {data.note ? <p className="ggsf-note">{data.note}</p> : null}
       {data.titleOnly ? (
-        <div className="ggsf-caption ggsf-caption--title"><h3>{data.service}</h3></div>
+        data.frame === 'hair' ? (
+          <div className="ggsf-caption ggsf-caption--title ggsf-caption--art"><img className="ggsf-title-art" src={massageTitleArt.url} alt="" /><h3>{data.service}</h3></div>
+        ) : (
+          <div className="ggsf-caption ggsf-caption--title"><h3>{data.service}</h3></div>
+        )
       ) : (
         <div className="ggsf-caption">
           <div><small>Promo</small><h3>{data.service}</h3></div>
